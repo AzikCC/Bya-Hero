@@ -42,7 +42,34 @@ Display all buses at the terminal grouped by destination, with their fare and cu
 | Alliah Mae Mitra | System/Design Lead |
 | Tristan Lei Quinto | Lead Programmer |
 ## OOP Concepts Demonstrated
-tba
+OOP Concepts Demonstrated
+Abstraction
+Bus is an abstract class, so only OrdinaryBus and ProvincialBus can be created. It declares calculateFare() and getBusType() without a body, and each subclass must supply them.
+Interfaces hide implementation details: Repository, TemplateLoader, SessionService and all the service interfaces.
+
+Inheritance
+OrdinaryBus and ProvincialBus extend Bus.
+Every controller extends BaseController, which holds the shared request handling and error handling.
+The admin sections extend BaseAdminSection, which holds the shared add/update/delete switch.
+The CSV repositories extend CsvRepository<T>, which holds the shared read-file, change-list, write-file logic.
+
+Polymorphism
+Method overriding: calculateFare() behaves differently in each bus type. Ordinary returns the base fare, and Provincial adds a ₱50 terminal fee. BoardPage simply calls bus.calculateFare(baseFare).
+Method overloading: HtmlUtil.options() exists in two forms, with and without the prettyLabels option.
+Interface polymorphism: AdminController works with a list of AdminSection objects without knowing which section it is calling.
+
+Encapsulation
+Fields are private in the model classes (Bus, Fare, Operator, RouteStop, AdminAccount).
+Setters validate the data. For example, Bus.setPlate() enforces a format like ABC-1234, and Fare.setBaseFare() rejects negative values.
+AdminAccount never stores the plain password, only a salt and a hash.
+
+Other concepts used
+Interfaces and generics: Repository<T>, ReadRepository<T> and WriteRepository<T> work for any data type.
+Enum with behavior: BusStatus decides its own next step with next() and canMoveTo().
+Factory: BusFactory creates the right bus from a type name.
+Composition and dependency injection: classes receive what they need through constructors, such as services receiving repositories as interfaces.
+Custom exceptions: InvalidPlateException, DuplicateBusException and CsvStorageException give clear error types.
+Collections: lists, maps and a LinkedHashMap hold buses, route stops and form data.
 ## Instructions for Running The Program
 tba
 ## Sample Screenshots
