@@ -52,4 +52,9 @@ tba
 ## Future Improvements
 tba
 ## Project Contributors
-tba
+| Member | Contribution |
+| --- | --- |
+| Azik Carandang |  |
+| Alliah Mae Mitra |  |
+| Tristan Lei Quinto |  |
+
