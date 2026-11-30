@@ -42,42 +42,85 @@ Display all buses at the terminal grouped by destination, with their fare and cu
 | Alliah Mae Mitra | System/Design Lead |
 | Tristan Lei Quinto | Lead Programmer |
 ## OOP Concepts Demonstrated
-OOP Concepts Demonstrated
-Abstraction
-Bus is an abstract class, so only OrdinaryBus and ProvincialBus can be created. It declares calculateFare() and getBusType() without a body, and each subclass must supply them.
-Interfaces hide implementation details: Repository, TemplateLoader, SessionService and all the service interfaces.
 
-Inheritance
-OrdinaryBus and ProvincialBus extend Bus.
+ABSTRACTION
+
+  * Bus is an abstract class, so only OrdinaryBus and ProvincialBus can be created. 
+  It declares calculateFare() and getBusType() without a body, and each subclass must supply them.
+  Interfaces hide implementation details: Repository, TemplateLoader, SessionService and all the service interfaces.
+
+INHERITANCE
+
+* OrdinaryBus and ProvincialBus extend Bus.
 Every controller extends BaseController, which holds the shared request handling and error handling.
 The admin sections extend BaseAdminSection, which holds the shared add/update/delete switch.
 The CSV repositories extend CsvRepository<T>, which holds the shared read-file, change-list, write-file logic.
 
-Polymorphism
-Method overriding: calculateFare() behaves differently in each bus type. Ordinary returns the base fare, and Provincial adds a ₱50 terminal fee. BoardPage simply calls bus.calculateFare(baseFare).
+POLYMORPHISM
+
+* Method overriding: calculateFare() behaves differently in each bus type. Ordinary returns the base fare, and Provincial adds a ₱50 terminal fee. BoardPage simply calls bus.calculateFare(baseFare).
 Method overloading: HtmlUtil.options() exists in two forms, with and without the prettyLabels option.
 Interface polymorphism: AdminController works with a list of AdminSection objects without knowing which section it is calling.
 
-Encapsulation
-Fields are private in the model classes (Bus, Fare, Operator, RouteStop, AdminAccount).
+ENCAPSULATION
+
+* Fields are private in the model classes (Bus, Fare, Operator, RouteStop, AdminAccount).
 Setters validate the data. For example, Bus.setPlate() enforces a format like ABC-1234, and Fare.setBaseFare() rejects negative values.
 AdminAccount never stores the plain password, only a salt and a hash.
 
-Other concepts used
-Interfaces and generics: Repository<T>, ReadRepository<T> and WriteRepository<T> work for any data type.
+Other concepts used:
+
+* Interfaces and generics: Repository<T>, ReadRepository<T> and WriteRepository<T> work for any data type.
 Enum with behavior: BusStatus decides its own next step with next() and canMoveTo().
 Factory: BusFactory creates the right bus from a type name.
 Composition and dependency injection: classes receive what they need through constructors, such as services receiving repositories as interfaces.
+
 Custom exceptions: InvalidPlateException, DuplicateBusException and CsvStorageException give clear error types.
 Collections: lists, maps and a LinkedHashMap hold buses, route stops and form data.
 ## Instructions for Running The Program
-tba
+Requirements
+
+- Java 11 or newer. The code uses methods such as Files.readString() that were added in Java 11.
+The project's resources folder, which must contain templates/board.html, the static files (CSS and JS), and the CSV data files.
+Your document says the data lives under resources/data.
+
+Steps
+
+1. Open the project folder in your IDE (VS Code with the Java extension works).
+2. Make sure the resources folder is in the project root. Main looks for resources, ../resources or ByaHero/resources.
+3. Run Main.java (the main() method is in the com.byahero package).
+4. Wait for the console message: ByaHero is running at http://localhost:8080.
+5. Open http://localhost:8080 in a browser.
 ## Sample Screenshots
 tba
 ## Known Limitations
-tba
+- CSV storage: every change rewrites the whole file, which works for a small terminal but wouldn't scale. There's no database, backup or transaction support.
+- Growing history: departed buses stay in buses.csv forever, so the file grows and the repository reads all of it each time.
+- Deleting a bus erases its history: CsvBusRepository.delete() removes every row for that plate.
+- Admin status edits skip the rule: the admin update can set any status, such as moving a departed bus back to Arrived.
+- No bay checks: two active buses can share a bay, and the code accepts any bay text (the sample data already has two buses in bay 1 and two in bay 7).
+- Hard-coded frontend data:
+board.js adds a fixed list of "departed" buses to the passenger board.
+board.js and chatbot.js keep their own copies of operators, fares and schedules, which can disagree with the CSV files.
+- Changes on the admin page don't update the chatbot.
+- Tight coupling between Java and JavaScript: board.js reads class names from the HTML that BoardPage builds, so changing one can break the other.
+- Full-page refresh: the board reloads the whole page every 30 seconds instead of fetching only new data.
+- In-memory sessions: all users are logged out when the server restarts, and login lockout counters reset too.
+- Security details for deployment: the session cookie has no Secure flag, which is fine on localhost but needed over HTTPS.
+- Admin accounts: the only password rule is a minimum of 8 characters.
+- Destination dropdowns: they list only destinations from fares.csv.
 ## Future Improvements
-tba
+- Replace CSV with a database (SQLite or MySQL). The repository interfaces mean only the data classes would change.
+- Keep an archive: move departed buses to a separate history table or file, with reports such as buses per day.
+- Validate bays: accept only valid bay numbers and block a bay that is already in use.
+- Update the board live with a small JSON endpoint, or server-sent events, instead of reloading the page.
+- Use one source of truth for fares, operators and routes: have the board and chatbot load them from the server so they always match the admin page.
+- Add a Provincial bus type to the demo data, or more bus types (for example, air-conditioned), using one register() line in BusFactory.
+- Improve security: add a Secure flag, stronger password rules, a forced password change for the first admin, and role levels (for example, check-in staff versus full admin).
+- Add automated tests: use the repository interfaces to swap in fake in-memory repositories, as the code comments suggest.
+- Show departure times as real times and mark late buses.
+- Tidy the frontend: put the repeated menu and clock code in one shared script.
+- Add quality-of-life features: admin activity logs and passenger notifications for a chosen route.
 ## Project Contributors
 | Member | Contribution |
 | --- | --- |
