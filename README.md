@@ -90,7 +90,18 @@ Steps
 2. Wait for the console message: ByaHero is running at http://localhost:8080.
 3. Open http://localhost:8080 in a browser.
 ## Sample Screenshots
-tba
+
+<img width="1360" height="768" alt="Screenshot (20)" src="https://github.com/user-attachments/assets/5237538f-d412-4259-b75e-7d64f0f98e1e" />
+
+
+<img width="1360" height="768" alt="Screenshot (22)" src="https://github.com/user-attachments/assets/52bf5dac-abb7-441d-9c14-b201dcd972ac" />
+
+
+<img width="1360" height="768" alt="Screenshot (23)" src="https://github.com/user-attachments/assets/5a4e5bef-fe4b-4786-8851-0387bff3b4af" />
+
+
+
+
 ## Known Limitations
 - CSV storage: every change rewrites the whole file, which works for a small terminal but wouldn't scale. There's no database, backup or transaction support.
 - Growing history: departed buses stay in buses.csv forever, so the file grows and the repository reads all of it each time.
