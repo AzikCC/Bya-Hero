@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>Bus Check-In - ByaHero</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#1565C0">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/style.css">
+  <script src="/static/checkin.js" defer></script>
+</head>
+<body class="passenger-page checkin-page">
+  <header class="bh-header">
+    <div class="bh-header-inner">
+      <button class="bh-menu-btn" id="bhMenuBtn" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="bhDrawer">
+        <span></span><span></span><span></span>
+      </button>
+      <a class="bh-brand" href="/board" aria-label="ByaHero home">
+        <span class="bh-brand-title">ByaHero</span>
+        <span class="bh-brand-sub">Terminal Bus Check-In</span>
+      </a>
+      <div class="bh-header-right">
+        <span class="bh-live-dot" aria-hidden="true"></span>
+        <span class="bh-clock-text" id="bhLiveClock" aria-live="polite">LIVE</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="bh-drawer-backdrop" id="bhBackdrop" hidden></div>
+  <aside class="bh-drawer" id="bhDrawer" aria-label="Main navigation" aria-hidden="true">
+    <div class="bh-drawer-head">
+      <div>
+        <strong>ByaHero</strong>
+        <span>Bus Terminal Passenger Guide</span>
+      </div>
+      <button type="button" class="bh-drawer-close" id="bhDrawerClose" aria-label="Close menu">&times;</button>
+    </div>
+    <nav class="bh-drawer-nav">
+      <a href="/board">
+        <span class="bh-nav-ico" aria-hidden="true">&#128652;</span> User Dashboard
+      </a>
+      <a href="/route">
+        <span class="bh-nav-ico" aria-hidden="true">&#128506;</span> Destinations &amp; Routes
+      </a>
+      <a href="/admin">
+        <span class="bh-nav-ico" aria-hidden="true">&#9881;</span> Admin Dashboard
+      </a>
+      <a href="/checkin" class="is-active" aria-current="page">
+        <span class="bh-nav-ico" aria-hidden="true">&#9989;</span> Bus Check-In
+      </a>
+    </nav>
+    <div class="bh-drawer-foot">
+      <p>Register incoming buses to assign a terminal bay and departure time.</p>
+    </div>
+  </aside>
+
+  <main class="bh-main bh-checkin-main">
+    <section class="bh-checkin-card" aria-labelledby="checkinHeading">
+      <div class="bh-login-head">
+        <span class="bh-login-badge">Arrival Desk</span>
+        <h1 id="checkinHeading">Check In a Bus</h1>
+        <p>Log an incoming bus as <strong>ARRIVED</strong> so it appears immediately on the live passenger board.</p>
+      </div>
+
+      <p class="notice error bh-admin-notice" role="alert">{{errorMessage}}</p>
+      <p class="notice ok bh-admin-notice" role="status">{{successMessage}}</p>
+
+      <form class="bh-admin-form" id="bhCheckinForm" method="post" action="/checkin">
+        <div class="bh-admin-grid bh-admin-grid-2">
+          <label class="bh-input-group">
+            <span>Plate number</span>
+            <input type="text" id="bhPlateInput" name="plate" value="{{plate}}" placeholder="ABC-1234" autocomplete="off" required>
+          </label>
+
+          <label class="bh-input-group">
+            <span>Bus type</span>
+            <select name="busType">{{busTypeOptions}}</select>
+          </label>
+
+          <label class="bh-input-group">
+            <span>Operator</span>
+            <select name="operator">{{operatorOptions}}</select>
+          </label>
+
+          <label class="bh-input-group">
+            <span>Destination</span>
+            <select name="destination">{{destinationOptions}}</select>
+          </label>
+
+          <label class="bh-input-group">
+            <span>Assigned Bay</span>
+            <input type="text" name="bay" value="{{bay}}" placeholder="e.g. 1 to 14" required>
+          </label>
+
+          <label class="bh-input-group">
+            <span>Estimated departure</span>
+            <input type="text" id="bhEstDepInput" name="estDeparture" value="{{estDeparture}}" placeholder="14:30" required>
+            <div class="bh-time-pills" aria-label="Quick departure presets">
+              <button type="button" data-add-mins="15">+15m</button>
+              <button type="button" data-add-mins="30">+30m</button>
+              <button type="button" data-add-mins="60">+1h</button>
+            </div>
+          </label>
+        </div>
+
+        <button type="submit" class="bh-login-submit" id="bhCheckinSubmit">Check In Bus</button>
+      </form>
+
+      <div class="bh-login-foot">
+        <a href="/board">&larr; Back to Passenger Board</a>
+        &nbsp;&bull;&nbsp;
+        <a href="/admin">Admin Dashboard &rarr;</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bh-footer">
+    <strong>&copy; ByaHero Bus Terminal</strong> &bull; Arrival Check-In
+  </footer>
+</body>
+</html>

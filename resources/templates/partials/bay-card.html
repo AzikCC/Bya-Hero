@@ -1,0 +1,10 @@
+<article class="bay-card status-{{status}}" data-depart="{{departure}}">
+  <div class="bay-card-top"><span class="bay-number">Bay {{bay}}</span><span class="status-pill">{{statusLabel}}</span></div>
+  <div class="bus-visual type-{{type}}" role="img" aria-label="{{typeName}} bus {{plate}}"><span class="bus-window"></span><span class="bus-brand">{{typeName}}</span><span class="bus-plate">{{plate}}</span></div>
+  <div class="bus-details">
+    <p class="operator-name">{{operator}}</p>
+    <p class="plate-detail">Plate number: <strong>{{plate}}</strong></p>
+    <div class="bus-meta"><div><span>Estimated departure</span><strong>{{departure}}</strong></div><div><span>Fare</span><strong>{{fare}}</strong></div></div>
+    <div class="departure-count"><strong data-count>{{departure}}</strong><span data-caption>Scheduled departure</span></div>
+  </div>
+</article>

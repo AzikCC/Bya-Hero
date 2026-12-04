@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>Admin Panel - ByaHero</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#1565C0">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/style.css">
+  <script src="/static/admin.js" defer></script>
+</head>
+<body class="passenger-page admin-page">
+  <header class="bh-header">
+    <div class="bh-header-inner">
+      <button class="bh-menu-btn" id="bhMenuBtn" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="bhDrawer">
+        <span></span><span></span><span></span>
+      </button>
+      <a class="bh-brand" href="/board" aria-label="ByaHero home">
+        <span class="bh-brand-title">ByaHero</span>
+        <span class="bh-brand-sub">Admin Control Center</span>
+      </a>
+      <div class="bh-header-right">
+        <span class="bh-live-dot" aria-hidden="true"></span>
+        <span class="bh-clock-text" id="bhLiveClock" aria-live="polite">LIVE</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="bh-drawer-backdrop" id="bhBackdrop" hidden></div>
+  <aside class="bh-drawer" id="bhDrawer" aria-label="Main navigation" aria-hidden="true">
+    <div class="bh-drawer-head">
+      <div>
+        <strong>ByaHero</strong>
+        <span>Bus Terminal Passenger Guide</span>
+      </div>
+      <button type="button" class="bh-drawer-close" id="bhDrawerClose" aria-label="Close menu">&times;</button>
+    </div>
+    <nav class="bh-drawer-nav">
+      <a href="/board">
+        <span class="bh-nav-ico" aria-hidden="true">&#128652;</span> User Dashboard
+      </a>
+      <a href="/route">
+        <span class="bh-nav-ico" aria-hidden="true">&#128506;</span> Destinations &amp; Routes
+      </a>
+      <a href="/admin" class="is-active" aria-current="page">
+        <span class="bh-nav-ico" aria-hidden="true">&#9881;</span> Admin Dashboard
+      </a>
+      <a href="/checkin">
+        <span class="bh-nav-ico" aria-hidden="true">&#9989;</span> Bus Check-In
+      </a>
+    </nav>
+    <div class="bh-drawer-foot">
+      <p>Manage terminal buses, fares, stops, operators, and staff accounts.</p>
+    </div>
+  </aside>
+
+  <main class="bh-main bh-admin-main">
+    <section class="bh-admin-hero">
+      <div class="bh-admin-hero-top">
+        <div>
+          <span class="bh-login-badge">Terminal Management</span>
+          <h1>Admin Dashboard</h1>
+          <p>Click any table row to autofill the form below for quick editing or deletion.</p>
+        </div>
+        <div class="bh-admin-hero-actions">
+          <a href="/checkin" class="bh-admin-quick-link">+ Check In Bus</a>
+          <form method="post" action="/logout">
+            <button type="submit" class="bh-logout-btn">Log out</button>
+          </form>
+        </div>
+      </div>
+
+      <div class="bh-admin-stats" aria-label="Terminal summary">
+        <button type="button" class="bh-stat-card" data-jump-tab="bus">
+          <span class="bh-stat-label">Buses</span>
+          <strong id="statBuses">0</strong>
+        </button>
+        <button type="button" class="bh-stat-card" data-jump-tab="fare">
+          <span class="bh-stat-label">Fares</span>
+          <strong id="statFares">0</strong>
+        </button>
+        <button type="button" class="bh-stat-card" data-jump-tab="route">
+          <span class="bh-stat-label">Route Stops</span>
+          <strong id="statRoutes">0</strong>
+        </button>
+        <button type="button" class="bh-stat-card" data-jump-tab="operator">
+          <span class="bh-stat-label">Operators</span>
+          <strong id="statOperators">0</strong>
+        </button>
+        <button type="button" class="bh-stat-card" data-jump-tab="account">
+          <span class="bh-stat-label">Admins</span>
+          <strong id="statAccounts">0</strong>
+        </button>
+      </div>
+    </section>
+
+    <p class="notice error bh-admin-notice" role="alert">{{errorMessage}}</p>
+    <p class="notice ok bh-admin-notice" role="status">{{successMessage}}</p>
+
+    <div class="bh-admin-tabs" role="tablist" aria-label="Admin sections">
+      <button type="button" class="bh-admin-tab is-active" data-tab="all" role="tab" aria-selected="true">All Sections</button>
+      <button type="button" class="bh-admin-tab" data-tab="bus" role="tab" aria-selected="false">Buses</button>
+      <button type="button" class="bh-admin-tab" data-tab="fare" role="tab" aria-selected="false">Fares</button>
+      <button type="button" class="bh-admin-tab" data-tab="route" role="tab" aria-selected="false">Route Stops</button>
+      <button type="button" class="bh-admin-tab" data-tab="operator" role="tab" aria-selected="false">Operators</button>
+      <button type="button" class="bh-admin-tab" data-tab="account" role="tab" aria-selected="false">Admin Accounts</button>
+    </div>
+
+    <!-- BUSES -->
+    <section class="bh-admin-card" data-section="bus">
+      <div class="bh-admin-card-head">
+        <div>
+          <p class="bh-eyebrow">FLEET &amp; HISTORY</p>
+          <h2>Buses, including departed history</h2>
+        </div>
+        <input type="search" class="bh-table-search" data-target="tblBuses" placeholder="Filter buses...">
+      </div>
+      <div class="table-scroll bh-admin-table-wrap">
+        <table class="data bh-admin-table" id="tblBuses" data-autofill="bus">
+          <thead>
+            <tr>
+              <th>Plate</th>
+              <th>Type</th>
+              <th>Operator</th>
+              <th>Destination</th>
+              <th>Status</th>
+              <th>Bay</th>
+              <th>Est. departure</th>
+            </tr>
+          </thead>
+          <tbody>{{busRows}}</tbody>
+        </table>
+      </div>
+      <p class="bh-admin-hint">Tip: Click a row to autofill. When updating a bus, leave a field blank to keep its current value. Status applies to updates only (new buses start as Arrived).</p>
+      <form class="bh-admin-form" method="post" action="/admin">
+        <input type="hidden" name="entity" value="bus">
+        <div class="bh-admin-grid">
+          <label class="bh-input-group"><span>Plate number</span><input type="text" name="plate" placeholder="ABC-1234"></label>
+          <label class="bh-input-group"><span>Bus type</span><select name="busType">{{busTypeOptions}}</select></label>
+          <label class="bh-input-group"><span>Operator</span><select name="operator"><option value=""></option>{{operatorOptions}}</select></label>
+          <label class="bh-input-group"><span>Destination</span><input type="text" name="destination" placeholder="PITX"></label>
+          <label class="bh-input-group"><span>Status (Update)</span><select name="status"><option value="">-- Keep current --</option>{{statusOptions}}</select></label>
+          <label class="bh-input-group"><span>Bay</span><input type="text" name="bay" placeholder="1"></label>
+          <label class="bh-input-group"><span>Estimated departure</span><input type="text" name="estDeparture" placeholder="14:30"></label>
+        </div>
+        <div class="bh-admin-actions">
+          <button type="submit" name="action" value="add" class="bh-btn bh-btn-primary">Add bus</button>
+          <button type="submit" name="action" value="update" class="bh-btn bh-btn-secondary">Update bus</button>
+          <button type="submit" name="action" value="delete" class="bh-btn bh-btn-danger">Delete bus</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- FARES -->
+    <section class="bh-admin-card" data-section="fare">
+      <div class="bh-admin-card-head">
+        <div>
+          <p class="bh-eyebrow">PRICING MATRIX</p>
+          <h2>Fares</h2>
+        </div>
+        <input type="search" class="bh-table-search" data-target="tblFares" placeholder="Filter destinations...">
+      </div>
+      <div class="table-scroll bh-admin-table-wrap">
+        <table class="data bh-admin-table" id="tblFares" data-autofill="fare">
+          <thead><tr><th>Destination</th><th>Base fare</th></tr></thead>
+          <tbody>{{fareRows}}</tbody>
+        </table>
+      </div>
+      <form class="bh-admin-form" method="post" action="/admin">
+        <input type="hidden" name="entity" value="fare">
+        <div class="bh-admin-grid bh-admin-grid-2">
+          <label class="bh-input-group"><span>Destination</span><input type="text" name="destination" placeholder="e.g. Tagaytay"></label>
+          <label class="bh-input-group"><span>Base fare (PHP)</span><input type="text" name="baseFare" placeholder="e.g. 120"></label>
+        </div>
+        <div class="bh-admin-actions">
+          <button type="submit" name="action" value="add" class="bh-btn bh-btn-primary">Add fare</button>
+          <button type="submit" name="action" value="update" class="bh-btn bh-btn-secondary">Update fare</button>
+          <button type="submit" name="action" value="delete" class="bh-btn bh-btn-danger">Delete fare</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- ROUTE STOPS -->
+    <section class="bh-admin-card" data-section="route">
+      <div class="bh-admin-card-head">
+        <div>
+          <p class="bh-eyebrow">CORRIDOR &amp; HIGHWAYS</p>
+          <h2>Route stops</h2>
+        </div>
+        <input type="search" class="bh-table-search" data-target="tblRoutes" placeholder="Filter stops or roads...">
+      </div>
+      <div class="table-scroll bh-admin-table-wrap">
+        <table class="data bh-admin-table" id="tblRoutes" data-autofill="route">
+          <thead><tr><th>Destination</th><th>Order</th><th>Stop</th><th>Road</th></tr></thead>
+          <tbody>{{routeRows}}</tbody>
+        </table>
+      </div>
+      <form class="bh-admin-form" method="post" action="/admin">
+        <input type="hidden" name="entity" value="route">
+        <div class="bh-admin-grid bh-admin-grid-4">
+          <label class="bh-input-group"><span>Destination</span><input type="text" name="destination" placeholder="PITX"></label>
+          <label class="bh-input-group"><span>Stop order</span><input type="text" name="stopOrder" placeholder="1"></label>
+          <label class="bh-input-group"><span>Stop name</span><input type="text" name="stopName" placeholder="Bacoor"></label>
+          <label class="bh-input-group"><span>Road</span><input type="text" name="road" placeholder="Aguinaldo Highway"></label>
+        </div>
+        <div class="bh-admin-actions">
+          <button type="submit" name="action" value="add" class="bh-btn bh-btn-primary">Add stop</button>
+          <button type="submit" name="action" value="update" class="bh-btn bh-btn-secondary">Update stop</button>
+          <button type="submit" name="action" value="delete" class="bh-btn bh-btn-danger">Delete stop</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- OPERATORS -->
+    <section class="bh-admin-card" data-section="operator">
+      <div class="bh-admin-card-head">
+        <div>
+          <p class="bh-eyebrow">BUS COMPANIES</p>
+          <h2>Operators</h2>
+        </div>
+        <input type="search" class="bh-table-search" data-target="tblOperators" placeholder="Filter operators...">
+      </div>
+      <div class="table-scroll bh-admin-table-wrap">
+        <table class="data bh-admin-table" id="tblOperators" data-autofill="operator">
+          <thead><tr><th>Name</th><th>Contact number</th></tr></thead>
+          <tbody>{{operatorRows}}</tbody>
+        </table>
+      </div>
+      <form class="bh-admin-form" method="post" action="/admin">
+        <input type="hidden" name="entity" value="operator">
+        <div class="bh-admin-grid bh-admin-grid-2">
+          <label class="bh-input-group"><span>Name</span><input type="text" name="name" placeholder="e.g. Victory Liner"></label>
+          <label class="bh-input-group"><span>Contact number (optional)</span><input type="text" name="contactNumber" placeholder="02-555-0100"></label>
+        </div>
+        <div class="bh-admin-actions">
+          <button type="submit" name="action" value="add" class="bh-btn bh-btn-primary">Add operator</button>
+          <button type="submit" name="action" value="update" class="bh-btn bh-btn-secondary">Update operator</button>
+          <button type="submit" name="action" value="delete" class="bh-btn bh-btn-danger">Delete operator</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- ADMIN ACCOUNTS -->
+    <section class="bh-admin-card" data-section="account">
+      <div class="bh-admin-card-head">
+        <div>
+          <p class="bh-eyebrow">STAFF ACCESS</p>
+          <h2>Admin accounts</h2>
+        </div>
+      </div>
+      <div class="table-scroll bh-admin-table-wrap">
+        <table class="data bh-admin-table" id="tblAccounts" data-autofill="account">
+          <thead><tr><th>Username</th></tr></thead>
+          <tbody>{{accountRows}}</tbody>
+        </table>
+      </div>
+      <p class="bh-admin-hint">Passwords must be at least 8 characters. "Change password" updates the password for that username.</p>
+      <form class="bh-admin-form" method="post" action="/admin" autocomplete="off">
+        <input type="hidden" name="entity" value="account">
+        <div class="bh-admin-grid bh-admin-grid-2">
+          <label class="bh-input-group"><span>Username</span><input type="text" name="username" placeholder="e.g. admin2"></label>
+          <label class="bh-input-group"><span>Password</span><input type="password" name="password" autocomplete="new-password" placeholder="Min. 8 characters"></label>
+        </div>
+        <div class="bh-admin-actions">
+          <button type="submit" name="action" value="add" class="bh-btn bh-btn-primary">Add admin</button>
+          <button type="submit" name="action" value="update" class="bh-btn bh-btn-secondary">Change password</button>
+          <button type="submit" name="action" value="delete" class="bh-btn bh-btn-danger">Delete admin</button>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <footer class="bh-footer">
+    <strong>&copy; ByaHero Bus Terminal</strong> &bull; Admin Control Center
+  </footer>
+</body>
+</html>

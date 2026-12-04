@@ -1,0 +1,47 @@
+destination,stopOrder,stopName,road
+Cubao-Kamuning,1,Lipa Exit,STAR Tollway
+Cubao-Kamuning,2,Calamba / Turbina,SLEX
+Cubao-Kamuning,3,Magallanes / Cubao-Kamuning Terminal,EDSA
+LRT Buendia,1,Sto. Tomas / Turbina,STAR Tollway / SLEX
+LRT Buendia,2,Alabang / Magallanes,SLEX
+LRT Buendia,3,LRT Gil Puyat (Buendia) Terminal,Taft Avenue
+PITX,1,Sto. Tomas / Calamba,STAR Tollway / SLEX
+PITX,2,Alabang / Sucat,SLEX / CAVITEX
+PITX,3,Parañaque Integrated Terminal Exchange (PITX),Coastal Road
+Alabang Starmall,1,Lipa / Tanauan Exit,STAR Tollway
+Alabang Starmall,2,Calamba / Sta. Rosa,SLEX
+Alabang Starmall,3,Alabang Starmall Terminal,South Station / SLEX
+Cubao / SM North Edsa,1,Calamba / Turbina,SLEX
+Cubao / SM North Edsa,2,Cubao Terminal,EDSA
+Cubao / SM North Edsa,3,SM North EDSA,EDSA
+NAIA Terminal 3,1,Lipa / Sto. Tomas,STAR Tollway
+NAIA Terminal 3,2,Alabang / Bicutan,SLEX / Skyway
+NAIA Terminal 3,3,NAIA Terminal 3 Arrivals Bay,NAIAX
+Alabang,1,Tanauan / Sto. Tomas,STAR Tollway
+Alabang,2,Calamba / Cabuyao,SLEX
+Alabang,3,Alabang Terminal,SLEX
+Tanauan Batangas,1,Batangas Grand Terminal / Lipa,STAR Tollway
+Tanauan Batangas,2,Tanauan City Proper,J.P. Laurel Highway
+Lipa Batangas,1,San Jose / Tambo Exit,STAR Tollway
+Lipa Batangas,2,SM City Lipa Grand Terminal,Ayala Highway
+SM Mega Mall Ortigas,1,Calamba / Turbina,SLEX
+SM Mega Mall Ortigas,2,C-5 / Ortigas Center,C-5 / EDSA
+SM Mega Mall Ortigas,3,SM Megamall Bus Bay,EDSA Ortigas
+Cubao Kamias,1,Sto. Tomas / Turbina,STAR Tollway / SLEX
+Cubao Kamias,2,Ortigas / Santolan,EDSA
+Cubao Kamias,3,Cubao Kamias Terminal,EDSA Kamias
+Calamba/Turbina,1,Lipa / Tanauan Exit,STAR Tollway
+Calamba/Turbina,2,Sto. Tomas Public Market,Maharlika Highway
+Calamba/Turbina,3,Turbina / Calamba Crossing,National Highway
+San Pedro Laguna / Southwood,1,Calamba / Sta. Rosa,SLEX
+San Pedro Laguna / Southwood,2,Biñan / Southwoods Exit,SLEX
+San Pedro Laguna / Southwood,3,San Pedro Town Center,National Highway
+Lucena,1,Ibaan / Rosario,Batangas-Quezon Road
+Lucena,2,Tiaong / Candelaria / Sariaya,Maharlika Highway
+Lucena,3,Lucena Grand Central Terminal,Diversion Road
+Nasugbu,1,Bauan / Taal / Lemery,Diokno Highway
+Nasugbu,2,Calaca / Balayan / Tuy,Palico-Balayan Road
+Nasugbu,3,Nasugbu Bus Terminal,J.P. Laurel Street
+Calaca,1,Bauan / San Luis,Batangas-Lemery Road
+Calaca,2,Taal / Lemery Crossing,Palico-Balayan Road
+Calaca,3,Calaca Public Market Terminal,National Highway

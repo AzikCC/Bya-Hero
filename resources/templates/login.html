@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>Admin Login - ByaHero</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#1565C0">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/style.css">
+  <script src="/static/login.js" defer></script>
+</head>
+<body class="passenger-page login-page">
+  <header class="bh-header">
+    <div class="bh-header-inner">
+      <button class="bh-menu-btn" id="bhMenuBtn" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="bhDrawer">
+        <span></span><span></span><span></span>
+      </button>
+      <a class="bh-brand" href="/board" aria-label="ByaHero home">
+        <span class="bh-brand-title">ByaHero</span>
+        <span class="bh-brand-sub">Admin Portal</span>
+      </a>
+      <div class="bh-header-right">
+        <span class="bh-live-dot" aria-hidden="true"></span>
+        <span class="bh-clock-text" id="bhLiveClock" aria-live="polite">LIVE</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="bh-drawer-backdrop" id="bhBackdrop" hidden></div>
+  <aside class="bh-drawer" id="bhDrawer" aria-label="Main navigation" aria-hidden="true">
+    <div class="bh-drawer-head">
+      <div>
+        <strong>ByaHero</strong>
+        <span>Bus Terminal Passenger Guide</span>
+      </div>
+      <button type="button" class="bh-drawer-close" id="bhDrawerClose" aria-label="Close menu">&times;</button>
+    </div>
+    <nav class="bh-drawer-nav">
+      <a href="/board">
+        <span class="bh-nav-ico" aria-hidden="true">&#128652;</span> User Dashboard
+      </a>
+      <a href="/route">
+        <span class="bh-nav-ico" aria-hidden="true">&#128506;</span> Destinations &amp; Routes
+      </a>
+      <a href="/login" class="is-active" aria-current="page">
+        <span class="bh-nav-ico" aria-hidden="true">&#128274;</span> Admin Login
+      </a>
+    </nav>
+    <div class="bh-drawer-foot">
+      <p>Authorized terminal administrators only.</p>
+    </div>
+  </aside>
+
+  <main class="bh-main bh-login-main">
+    <section class="bh-login-card" aria-labelledby="loginHeading">
+      <div class="bh-login-head">
+        <span class="bh-login-badge">Admin Access</span>
+        <h1 id="loginHeading">Admin Login</h1>
+        <p>Sign in with your admin account to access the Admin Dashboard and Bus Check-In.</p>
+      </div>
+
+      <p class="notice error bh-login-notice" role="alert">{{errorMessage}}</p>
+
+      <form class="bh-login-form" id="bhLoginForm" method="post" action="/login">
+        <input type="hidden" name="next" value="{{next}}">
+        <div class="bh-input-group">
+          <label for="bhUsername">Username</label>
+          <input
+            id="bhUsername"
+            type="text"
+            name="username"
+            value="{{username}}"
+            placeholder="Enter username"
+            autocomplete="username"
+            required
+            autofocus
+          >
+        </div>
+
+        <div class="bh-input-group">
+          <label for="bhPassword">Password</label>
+          <div class="bh-pass-wrap">
+            <input
+              id="bhPassword"
+              type="password"
+              name="password"
+              placeholder="Enter password"
+              autocomplete="current-password"
+              required
+            >
+            <button
+              type="button"
+              class="bh-pass-toggle"
+              id="bhPassToggle"
+              aria-label="Show password"
+              aria-pressed="false"
+            >Show</button>
+          </div>
+        </div>
+
+        <button type="submit" class="bh-login-submit" id="bhLoginSubmit">Log In</button>
+      </form>
+
+      <div class="bh-login-foot">
+        <a href="/board">&larr; Back to Passenger Board</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bh-footer">
+    <strong>&copy; ByaHero Bus Terminal</strong> &bull; Admin Access
+  </footer>
+</body>
+</html>
