@@ -121,8 +121,16 @@ board.js and chatbot.js keep their own copies of operators, fares and schedules,
 - Add quality-of-life features: admin activity logs and passenger notifications for a chosen route.
 ## Project Contributors
 | Member | Contribution |
-| --- | --- |
-| Azik Carandang |  |
-| Alliah Mae Mitra |  |
-| Tristan Lei Quinto |  |
+
+
+ByaHero was built by a team of three:
+
+- Azik Carandang, Project Leader
+- Alliah Mitra, System/Design Lead
+- Tristan Quinto, Lead Programmer
+Each member helped plan, design, and develop the system.
+
+The team is grateful for the references that shaped ByaHero. These include material on how bus terminals operate, how commuters find travel information, and why manual terminal tracking is a problem in the Philippines. We also thank the Java documentation and the OOP and SOLID design principles that guided how the system is built.
+
+ByaHero was created to make bus terminal information easier for commuters to find and understand. It also gives terminal staff a simple, secure way to record arrivals and departures.
 
