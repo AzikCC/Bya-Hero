@@ -86,11 +86,9 @@ Your document says the data lives under resources/data.
 
 Steps
 
-1. Open the project folder in your IDE (VS Code with the Java extension works).
-2. Make sure the resources folder is in the project root. Main looks for resources, ../resources or ByaHero/resources.
-3. Run Main.java (the main() method is in the com.byahero package).
-4. Wait for the console message: ByaHero is running at http://localhost:8080.
-5. Open http://localhost:8080 in a browser.
+1. Run run.bat file.
+2. Wait for the console message: ByaHero is running at http://localhost:8080.
+3. Open http://localhost:8080 in a browser.
 ## Sample Screenshots
 tba
 ## Known Limitations
