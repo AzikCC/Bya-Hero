@@ -1,0 +1,16 @@
+<section class="dashboard-intro">
+  <div><p class="eyebrow">PASSENGER INFORMATION</p><h1>Terminal Dashboard</h1>
+  <p class="intro-copy">Find your bus, check its assigned bay, and view its latest departure status.</p></div>
+  <div class="live-indicator"><span></span> Live terminal board</div>
+</section>
+<section class="board-summary" aria-label="Terminal summary">
+  <article class="summary-card summary-total"><p>Buses in terminal</p><strong>{{totalCount}}</strong><span>Currently in the bays</span></article>
+  <article class="summary-card summary-arrived"><p>Arrived</p><strong>{{arrivedCount}}</strong><span>Ready for boarding</span></article>
+  <article class="summary-card summary-loading"><p>Loading</p><strong>{{loadingCount}}</strong><span>Preparing to depart</span></article>
+</section>
+<div class="section-heading"><div><p class="eyebrow">LIVE UPDATES</p><h2>Buses by destination</h2></div>
+<p class="updated-note">Updates automatically</p></div>
+<div class="board">
+{{lanes}}
+</div>
+<p class="board-footnote">Bus information is based on the latest updates submitted by terminal administrators.</p>

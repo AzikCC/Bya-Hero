@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>ByaHero | Destinations &amp; Routes</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#1565C0">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/style.css">
+  <script src="/static/chatbot.js" defer></script>
+  <script src="/static/route.js" defer></script>
+</head>
+<body class="passenger-page route-page">
+  <header class="bh-header">
+    <div class="bh-header-inner">
+      <button class="bh-menu-btn" id="bhMenuBtn" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="bhDrawer">
+        <span></span><span></span><span></span>
+      </button>
+      <a class="bh-brand" href="/board" aria-label="ByaHero home">
+        <span class="bh-brand-title">ByaHero</span>
+        <span class="bh-brand-sub">Destinations, Routes &amp; Fares</span>
+      </a>
+      <div class="bh-header-right">
+        <span class="bh-live-dot" aria-hidden="true"></span>
+        <span class="bh-clock-text" id="bhLiveClock" aria-live="polite">LIVE</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="bh-drawer-backdrop" id="bhBackdrop" hidden></div>
+  <aside class="bh-drawer" id="bhDrawer" aria-label="Main navigation" aria-hidden="true">
+    <div class="bh-drawer-head">
+      <div>
+        <strong>ByaHero</strong>
+        <span>Bus Terminal Passenger Guide</span>
+      </div>
+      <button type="button" class="bh-drawer-close" id="bhDrawerClose" aria-label="Close menu">&times;</button>
+    </div>
+    <nav class="bh-drawer-nav">
+      <a href="/board">
+        <span class="bh-nav-ico" aria-hidden="true">&#128652;</span> User Dashboard
+      </a>
+      <a href="/route" class="is-active" aria-current="page">
+        <span class="bh-nav-ico" aria-hidden="true">&#128506;</span> Destinations &amp; Routes
+      </a>
+      <a href="/login">
+        <span class="bh-nav-ico" aria-hidden="true">&#128274;</span> Admin Login
+      </a>
+    </nav>
+    <div class="bh-drawer-foot">
+      <p>Tap any destination to view stops, fares, operators &amp; live map.</p>
+    </div>
+  </aside>
+
+  <main class="bh-main">
+    <p class="notice error" role="alert">{{errorMessage}}</p>
+
+    <!-- Selected Destination Detail View -->
+    <section class="bh-dest-detail" id="bhDestDetail" data-destination="{{destination}}">
+      <div class="bh-detail-topbar">
+        <a class="bh-back-pill" href="/route">&larr; All Destinations</a>
+      </div>
+
+      <div class="bh-dest-hero">
+        <div class="bh-dest-hero-top">
+          <div>
+            <span class="bh-region-badge" id="bhDetailRegion">Terminal Route</span>
+            <h1 id="bhDetailTitle">{{destination}}</h1>
+            <p class="bh-dest-sched" id="bhDetailSched">Daily terminal departures</p>
+          </div>
+          <div class="bh-dest-fare-box">
+            <span class="bh-fare-label">Est. Fare</span>
+            <strong id="bhDetailFare">See list</strong>
+          </div>
+        </div>
+
+        <div class="bh-live-bays-box" id="bhDetailLiveBays"></div>
+        <div class="bh-detail-ops" id="bhDetailOps"></div>
+      </div>
+
+      <div class="bh-route-split">
+        <article class="bh-timeline-card">
+          <div class="bh-card-header-row">
+            <div>
+              <p class="bh-eyebrow">ROUTE GUIDE</p>
+              <h2>Stops &amp; Highways</h2>
+            </div>
+            <span class="bh-stop-count" id="bhStopCount">Stops</span>
+          </div>
+
+          <ol class="bh-timeline" id="bhRouteTimeline"></ol>
+
+          <div class="table-scroll route-table" id="bhRouteTableWrap">
+            <table class="data">
+              <thead><tr><th>Order</th><th>Stop</th><th>Road</th></tr></thead>
+              <tbody id="bhRouteRowsSource">{{routeRows}}</tbody>
+            </table>
+          </div>
+        </article>
+
+        <article class="bh-map-embed-card" id="bhMapCard">
+          <div class="bh-card-header-row">
+            <div>
+              <p class="bh-eyebrow">TERMINAL LOCATION</p>
+              <h2>Destination Map</h2>
+            </div>
+            <a class="bh-gmaps-link" id="bhOpenMapsLink" href="#" target="_blank" rel="noopener noreferrer">Open Maps &#8599;</a>
+          </div>
+          <div class="bh-map-frame-wrap" id="bhMapFrameWrap">
+            {{mapEmbed}}
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Destination Picker & Searchable Cards Directory -->
+    <section class="bh-dest-directory" aria-label="Browse destinations">
+      <div class="bh-dir-head">
+        <div>
+          <p class="bh-eyebrow">CLICK DESTINATION</p>
+          <h2 id="bhDirHeading">Choose Your Destination</h2>
+        </div>
+        <span class="bh-auto-note" id="bhDestCount">Showing all</span>
+      </div>
+
+      <div class="bh-controls">
+        <div class="bh-search-wrap">
+          <span class="bh-search-ico" aria-hidden="true">&#128269;</span>
+          <input id="bhDestSearch" type="search" placeholder="Search destination, bus line, or fare..." autocomplete="off">
+          <button type="button" id="bhClearDestSearch" class="bh-clear-btn" aria-label="Clear search" hidden>&times;</button>
+        </div>
+
+        <div class="bh-filter-row" role="tablist" aria-label="Filter destinations by area">
+          <button type="button" class="bh-chip is-active" data-zone="all">All</button>
+          <button type="button" class="bh-chip" data-zone="metro">Metro Manila</button>
+          <button type="button" class="bh-chip" data-zone="hub">Airport &amp; PITX</button>
+          <button type="button" class="bh-chip" data-zone="laguna">Laguna</button>
+          <button type="button" class="bh-chip" data-zone="south">Batangas &amp; Quezon</button>
+        </div>
+      </div>
+
+      <form class="bh-quick-select-form" method="get" action="/route">
+        <label class="bh-quick-label" for="bhDestSelect">Quick Jump:</label>
+        <select id="bhDestSelect" name="destination">{{destinationOptions}}</select>
+        <button type="submit" class="bh-quick-go">Show Route</button>
+      </form>
+
+      <div class="bh-dest-grid" id="bhDestGrid"></div>
+    </section>
+  </main>
+
+  <footer class="bh-footer">
+    <strong>&copy; ByaHero Bus Terminal</strong> &bull; Destinations &amp; Commuter Assistant
+  </footer>
+</body>
+</html>

@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>ByaHero | User Dashboard</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#1565C0">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/style.css">
+  <script src="/static/board.js" defer></script>
+  <script src="/static/chatbot.js" defer></script>
+</head>
+<body class="passenger-page">
+  <header class="bh-header">
+    <div class="bh-header-inner">
+      <button class="bh-menu-btn" id="bhMenuBtn" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="bhDrawer">
+        <span></span><span></span><span></span>
+      </button>
+      <a class="bh-brand" href="/board" aria-label="ByaHero home">
+        <span class="bh-brand-title">ByaHero</span>
+        <span class="bh-brand-sub">A live bus board</span>
+      </a>
+      <div class="bh-header-right">
+        <span class="bh-live-dot" aria-hidden="true"></span>
+        <span class="bh-clock-text" id="bhLiveClock" aria-live="polite">LIVE</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="bh-drawer-backdrop" id="bhBackdrop" hidden></div>
+  <aside class="bh-drawer" id="bhDrawer" aria-label="Main navigation" aria-hidden="true">
+    <div class="bh-drawer-head">
+      <div>
+        <strong>ByaHero</strong>
+        <span>Bus Terminal Passenger Guide</span>
+      </div>
+      <button type="button" class="bh-drawer-close" id="bhDrawerClose" aria-label="Close menu">&times;</button>
+    </div>
+    <nav class="bh-drawer-nav">
+      <a href="/board" class="is-active" aria-current="page">
+        <span class="bh-nav-ico" aria-hidden="true">&#128652;</span> User Dashboard
+      </a>
+      <a href="/route">
+        <span class="bh-nav-ico" aria-hidden="true">&#128506;</span> Destinations &amp; Routes
+      </a>
+      <a href="/login">
+        <span class="bh-nav-ico" aria-hidden="true">&#128274;</span> Admin Login
+      </a>
+    </nav>
+    <div class="bh-drawer-foot">
+      <p>Real-time bay assignments &amp; fares for commuters.</p>
+    </div>
+  </aside>
+
+  <main class="bh-main">
+    <p class="notice error" role="alert">{{errorMessage}}</p>
+
+    <section class="bh-controls" aria-label="Search and filter buses">
+      <div class="bh-search-wrap">
+        <span class="bh-search-ico" aria-hidden="true">&#128269;</span>
+        <input id="bhSearchInput" type="search" placeholder="Search operator, destination, bay, or plate..." autocomplete="off">
+        <button type="button" id="bhClearSearch" class="bh-clear-btn" aria-label="Clear search" hidden>&times;</button>
+      </div>
+      <div class="bh-filter-row" role="tablist" aria-label="Filter by bus status">
+        <button type="button" class="bh-chip is-active" data-status="all">All <span id="cntAll">0</span></button>
+        <button type="button" class="bh-chip chip-loading" data-status="loading"><i class="dot dot-loading"></i> Loading <span id="cntLoading">0</span></button>
+        <button type="button" class="bh-chip chip-arrived" data-status="arrived"><i class="dot dot-arrived"></i> Arrived <span id="cntArrived">0</span></button>
+        <button type="button" class="bh-chip chip-departed" data-status="departed"><i class="dot dot-departed"></i> Departed <span id="cntDeparted">0</span></button>
+      </div>
+    </section>
+
+    <section class="bh-map-card" aria-label="Terminal Bay Layout">
+      <div class="bh-map-head">
+        <div>
+          <p class="bh-eyebrow">TERMINAL BAY LAYOUT</p>
+          <h1>Left &amp; Right Bays</h1>
+        </div>
+      </div>
+
+      <div class="bh-map-subrow">
+        <div class="bh-legend">
+          <span><i class="dot dot-loading"></i> Loading</span>
+          <span><i class="dot dot-arrived"></i> Arrived</span>
+          <span><i class="dot dot-departed"></i> Departed</span>
+        </div>
+        <span class="bh-swipe-hint">Tap a bus for details</span>
+      </div>
+
+      <!-- Top-down terminal: left bays | platform | right bays, entrance crossing below the platform -->
+      <div class="bh-terminal-canvas bh-yard-v" id="bhTerminalCanvas">
+        <div class="bh-bay-col">
+          <span class="bh-side-label">LEFT BAYS</span>
+          <div class="bh-bay-list is-left" id="bhLeftRow"></div>
+        </div>
+
+        <div class="bh-platform-v"><span>PLATFORM</span></div>
+
+        <div class="bh-bay-col">
+          <span class="bh-side-label">RIGHT BAYS</span>
+          <div class="bh-bay-list is-right" id="bhRightRow"></div>
+        </div>
+
+        <div class="bh-crossing-v" aria-hidden="true"></div>
+
+        <div class="bh-walkway">WALKWAY &bull; TERMINAL ENTRANCE</div>
+      </div>
+    </section>
+
+    <section class="bh-cards-section" aria-label="Bus Information List">
+      <div class="bh-section-head">
+        <div>
+          <p class="bh-eyebrow">LIVE SCHEDULE &amp; FARES</p>
+          <h2>Buses in Terminal</h2>
+        </div>
+        <span class="bh-auto-note" id="bhResultCount">Showing all</span>
+      </div>
+      <div class="bh-bus-grid" id="bhBusGrid"></div>
+    </section>
+
+    <!-- Live server-rendered board kept in DOM for Java backend sync & TestRunner compatibility -->
+    <div id="bhServerSource" class="visually-hidden" aria-hidden="true">{{boardContent}}</div>
+  </main>
+
+  <div class="bh-sheet-backdrop" id="bhSheetBackdrop" hidden></div>
+  <section class="bh-sheet" id="bhSheet" role="dialog" aria-modal="true" aria-labelledby="bhSheetTitle" hidden>
+    <div class="bh-sheet-handle" aria-hidden="true"></div>
+    <div class="bh-sheet-header">
+      <div>
+        <span class="bh-sheet-bay" id="bhSheetBay">Bay 1</span>
+        <h2 id="bhSheetTitle">Operator</h2>
+        <p id="bhSheetSub">Active Route</p>
+      </div>
+      <button type="button" class="bh-sheet-close" id="bhSheetClose" aria-label="Close details">&times;</button>
+    </div>
+    <div class="bh-sheet-status-bar" id="bhSheetStatusBar"></div>
+    <div class="bh-sheet-routes" id="bhSheetRoutes"></div>
+    <div class="bh-sheet-actions">
+      <a id="bhSheetRouteLink" class="bh-primary-btn" href="/route">View Route &amp; Stops &rarr;</a>
+    </div>
+  </section>
+
+  <footer class="bh-footer">
+    <strong>&copy; ByaHero Bus Terminal</strong> &bull; Mobile Passenger Dashboard
+  </footer>
+</body>
+</html>
